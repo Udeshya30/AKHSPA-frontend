@@ -33,7 +33,7 @@ const CourseCard = ({ image, title, description, category, difficulty, price, du
         </div>
 
         <div className="course-footer">
-          <span className="course-price">{price ? `$${price}` : 'Free'}</span>
+          <span className="course-price">{price ? `₹${price}` : 'Free'}</span>
           <button className="course-btn">Enroll Now</button>
         </div>
       </div>
