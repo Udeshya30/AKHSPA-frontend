@@ -15,6 +15,16 @@
   margin: auto;
 }
 
+.sample-certificate-result {
+  max-width: 1200px;
+  margin: 32px auto 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(27, 48, 42, 0.06);
+}
+
 .verify-panel {
   background: white;
   border: 1px solid var(--line);

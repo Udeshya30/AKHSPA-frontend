@@ -57,3 +57,6 @@ tmp
 
 # Vite-specific
 .vite
+
+
+ref/

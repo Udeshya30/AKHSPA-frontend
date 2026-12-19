@@ -4,12 +4,14 @@ import { Html5QrcodeScanner } from 'html5-qrcode';
 import { FiCamera, FiArrowLeft, FiPrinter, FiMapPin, FiPhone, FiMail, FiClock } from 'react-icons/fi';
 import PageIntro from '../../components/PageIntro/PageIntro';
 import CertificateDisplay from '../../components/CertificateDisplay/CertificateDisplay';
+import Certificate from '../Certificate/Certificate';
 import Button from '../../components/Button/Button';
 import './VerifyCertificate.scss';
 
 const VerifyCertificate = () => {
   const [searchId, setSearchId] = useState('');
   const [verificationResult, setVerificationResult] = useState(null);
+  const [showSampleCertificate, setShowSampleCertificate] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
   const [showQrScanner, setShowQrScanner] = useState(false);
   const [scannerReady, setScannerReady] = useState(false);
@@ -166,8 +168,8 @@ const VerifyCertificate = () => {
   };
 
   const useSampleSearch = () => {
-    setSearchId('AKHSPA-2026-0001');
-    setTimeout(() => performSearch('AKHSPA-2026-0001'), 0);
+    setShowSampleCertificate(true);
+    setVerificationResult(null);
   };
 
   const handleSearch = (e) => {
@@ -385,6 +387,12 @@ const VerifyCertificate = () => {
             </div>
           </div>
         </div>
+
+        {showSampleCertificate && (
+          <div className="sample-certificate-result">
+            <Certificate embedded />
+          </div>
+        )}
       </section>
     </div>
   );

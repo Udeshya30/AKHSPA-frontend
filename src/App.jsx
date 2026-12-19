@@ -9,6 +9,7 @@ import Programs from './pages/Programs/Programs';
 import About from './pages/About/About';
 import Contact from './pages/Contact/Contact';
 import VerifyCertificate from './pages/VerifyCertificate/VerifyCertificate';
+import Certificate from './pages/Certificate/Certificate';
 import Login from './pages/Login/Login';
 import Admin from './pages/Admin/Admin';
 import NotFound from './pages/NotFound/NotFound';
@@ -31,6 +32,7 @@ function AppContent() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/verify" element={<VerifyCertificate />} />
+          <Route path="/certificate" element={<Certificate />} />
           <Route path="/login" element={<Login />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/app" element={<Navigate to="/login" replace />} />
