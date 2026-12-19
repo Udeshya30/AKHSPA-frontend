@@ -166,6 +166,7 @@
 }
 
 .sample-certificate {
+  container-type: inline-size;
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -177,8 +178,8 @@
 }
 
 .sample-certificate-front {
-  border: 5px solid #20277d;
-  padding: 8px;
+  border: max(2px, 0.42cqi) solid #20277d;
+  padding: 0.68cqi;
 
   .certificate-inner-border {
     position: relative;
@@ -187,7 +188,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border: 2px solid #25a8dd;
+    border: max(1px, 0.17cqi) solid #25a8dd;
     padding: 2.2% 3.2%;
   }
 }
@@ -196,7 +197,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(120px, 1fr) minmax(0, 3.5fr) minmax(90px, 0.75fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr) minmax(0, 0.75fr);
   align-items: start;
   gap: 2%;
   min-height: 36%;
@@ -207,7 +208,7 @@
   flex-direction: column;
   gap: 18px;
   padding-top: 4px;
-  font: 600 clamp(8px, 1vw, 13px)/1.35 Arial, sans-serif;
+  font: 600 1.05cqi/1.35 Arial, sans-serif;
 
   p {
     margin: 0;
@@ -226,28 +227,28 @@
 
   .sample-registration {
     margin: 0;
-    font: 700 clamp(18px, 2.2vw, 28px)/1.2 Arial, sans-serif;
+    font: 700 2.2cqi/1.2 Arial, sans-serif;
   }
 
   .sample-brand-logo {
     display: block;
-    width: clamp(56px, 8vw, 100px);
-    height: clamp(56px, 8vw, 100px);
-    margin: 2px auto 8px;
+    width: 8cqi;
+    height: 8cqi;
+    margin: 0.17cqi auto 0.68cqi;
     object-fit: contain;
   }
 
   .sample-centre-name {
     margin: 0;
-    font: 700 clamp(8px, 0.9vw, 12px)/1.2 Arial, sans-serif;
+    font: 700 0.95cqi/1.2 Arial, sans-serif;
   }
 }
 
 .sample-wordmark {
   display: block;
   width: 100%;
-  height: clamp(96px, 11vw, 132px);
-  margin: 0 0 5px;
+  height: 11cqi;
+  margin: 0 0 0.42cqi;
 
   text {
     fill: #05832f;
@@ -259,7 +260,7 @@
 .sample-legal-line,
 .sample-address-line {
   margin: 2px 0 0;
-  font: 600 clamp(7px, 0.8vw, 11px)/1.2 Arial, sans-serif;
+    font: 600 0.82cqi/1.2 Arial, sans-serif;
 }
 
 .sample-legal-line {
@@ -271,12 +272,12 @@
   z-index: 2;
   justify-self: end;
   width: 100%;
-  max-width: 120px;
-  padding-top: 50px;
+  max-width: 10cqi;
+  padding-top: 4.2cqi;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 32px;
+  gap: 2.7cqi;
 }
 
 .sample-photo-wrap {
@@ -354,7 +355,7 @@
   align-self: flex-end;
   width: max-content;
   margin: 0;
-  font: 600 clamp(8px, 1vw, 13px)/1.35 Arial, sans-serif;
+  font: 600 1.05cqi/1.35 Arial, sans-serif;
   color: #171717;
   white-space: nowrap;
 
@@ -376,7 +377,7 @@
   h2 {
     margin: 0 0 1.5%;
     color: #25252d;
-    font: italic 700 clamp(24px, 4vw, 52px)/1 Georgia, 'Times New Roman', serif;
+    font: italic 700 4cqi/1 Georgia, 'Times New Roman', serif;
     text-align: center;
     text-shadow: 1px 2px 1px rgba(130, 130, 130, 0.28);
   }
@@ -384,7 +385,7 @@
   p {
     margin: 0.55% 0;
     color: #242434;
-    font: italic 700 clamp(11px, 1.55vw, 19px)/1.65 Georgia, 'Times New Roman', serif;
+    font: italic 700 1.55cqi/1.65 Georgia, 'Times New Roman', serif;
     letter-spacing: 0.01em;
   }
 
@@ -441,7 +442,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   align-items: end;
-  gap: 10px;
+  gap: 0.85cqi;
   min-height: 15%;
   font-family: Arial, sans-serif;
 
@@ -450,7 +451,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
-    font-size: clamp(9px, 1vw, 13px);
+    font-size: 1.05cqi;
   }
 
   .sample-signature {
@@ -459,8 +460,8 @@
     flex-direction: column;
     align-items: center;
     gap: 3px;
-    padding-top: 21px;
-    font-size: clamp(9px, 1vw, 13px);
+    padding-top: 1.8cqi;
+    font-size: 1.05cqi;
     font-weight: 700;
 
     i {
@@ -483,8 +484,8 @@
 
   svg {
     display: block;
-    width: clamp(100px, 10.5vw, 140px);
-    height: clamp(100px, 10.5vw, 140px);
+    width: 12cqi;
+    height: 12cqi;
     background: #fff;
   }
 }
@@ -495,11 +496,11 @@
   left: 50%;
   z-index: 3;
   width: 96%;
-  height: 35px;
+  height: 3cqi;
   overflow: visible;
   fill: none;
   stroke: #283c9b;
-  stroke-width: 2.5;
+  stroke-width: 0.22cqi;
   stroke-linecap: round;
   stroke-linejoin: round;
   transform: translateX(-50%) rotate(-4deg);
@@ -521,9 +522,9 @@
 }
 
 img.sample-signature-art {
-  top: -34px;
-  width: min(100%, 260px);
-  height: 64px;
+  top: -2.9cqi;
+  width: min(100%, 22cqi);
+  height: 5.4cqi;
   object-fit: contain;
   object-position: center bottom;
 }
@@ -537,8 +538,8 @@ img.sample-signature-art {
     top: -12px;
     right: 1%;
     z-index: 1;
-    width: clamp(150px, 21vw, 250px);
-    height: 36px;
+    width: 21cqi;
+    height: 3cqi;
     overflow: visible;
     fill: #433677;
     color: #433677;
@@ -555,11 +556,11 @@ img.sample-signature-art {
   }
 
   img.sample-authority-stamp {
-    top: -110px;
+    top: -9.2cqi;
     left: 50%;
     right: auto;
-    width: 500px;
-    height: 116px;
+    width: 42cqi;
+    height: 9.7cqi;
     max-width: 100%;
     object-fit: contain;
     object-position: center;
@@ -595,10 +596,10 @@ img.sample-signature-art {
   justify-content: space-between;
   align-items: flex-start;
   gap: 18px;
-  font: 700 clamp(13px, 1.7vw, 22px)/1.3 Georgia, serif;
+  font: 700 1.7cqi/1.3 Georgia, serif;
 
   span {
-    font: 700 clamp(11px, 1.35vw, 18px)/1.35 Arial, sans-serif;
+    font: 700 1.35cqi/1.35 Arial, sans-serif;
     text-align: right;
   }
 }
@@ -609,8 +610,8 @@ img.sample-signature-art {
   margin: 0 auto;
 
   img {
-    width: clamp(70px, 10vw, 130px);
-    height: clamp(70px, 10vw, 130px);
+    width: 10cqi;
+    height: 10cqi;
     object-fit: contain;
   }
 }
@@ -622,7 +623,7 @@ img.sample-signature-art {
   h2 {
     margin: 0 0 0.8%;
     color: #c92733;
-    font: 700 clamp(18px, 2.65vw, 34px)/1.15 'Arial Narrow', Arial, sans-serif;
+    font: 700 2.65cqi/1.15 'Arial Narrow', Arial, sans-serif;
     letter-spacing: 0.01em;
     text-transform: uppercase;
   }
@@ -634,12 +635,12 @@ img.sample-signature-art {
   h3 {
     margin: 0 0 1%;
     color: #283c91;
-    font: 700 clamp(18px, 2.4vw, 31px)/1.15 'Arial Narrow', Arial, sans-serif;
+    font: 700 2.4cqi/1.15 'Arial Narrow', Arial, sans-serif;
   }
 
   p {
     margin: 0;
-    font: 400 clamp(13px, 1.7vw, 22px)/1.3 Arial, sans-serif;
+    font: 400 1.7cqi/1.3 Arial, sans-serif;
   }
 }
 
@@ -647,7 +648,7 @@ img.sample-signature-art {
   margin: 0 -3.8%;
   padding: 1.1% 2% 1.4%;
   color: #333;
-  font: 400 clamp(11px, 1.5vw, 19px)/1.35 Georgia, 'Times New Roman', serif;
+  font: 400 1.5cqi/1.35 Georgia, 'Times New Roman', serif;
   text-align: center;
 
   p {
@@ -836,6 +837,113 @@ img.sample-signature-art {
   .certificate-image-fields {
     grid-template-columns: 1fr;
   }
+}
+
+/* Keep the certificate artwork proportional on phones and smaller embeds. */
+@media (max-width: 700px) {
+  .sample-certificate {
+    aspect-ratio: 1.59 / 1;
+  }
+
+  .sample-certificate-front {
+    padding: 0.68cqi;
+
+    .certificate-inner-border {
+      border-width: max(1px, 0.17cqi);
+      padding: 2.2% 3.2%;
+    }
+  }
+
+  .sample-front-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr) minmax(0, 0.75fr);
+    gap: 2%;
+    min-height: 40%;
+  }
+
+  .sample-ids {
+    gap: 1.5cqi;
+    padding-top: 0.34cqi;
+    font-size: 1.05cqi;
+  }
+
+  .sample-brand .sample-registration { font-size: 2.2cqi; }
+  .sample-brand .sample-brand-logo {
+    width: 8cqi;
+    height: 8cqi;
+    margin: 0.17cqi auto 0.68cqi;
+  }
+  .sample-brand .sample-centre-name { font-size: 0.95cqi; }
+  .sample-wordmark { height: 11cqi; }
+  .sample-legal-line,
+  .sample-address-line { font-size: 0.82cqi; }
+
+  .sample-photo-column {
+    max-width: 10cqi;
+    padding-top: 4.2cqi;
+    gap: 2.7cqi;
+  }
+
+  .sample-date-line { font-size: 1.05cqi; }
+  .sample-ids .sample-certificate-qr {
+    margin-top: 0.34cqi;
+    padding: 0.25cqi;
+    border-width: 0.12cqi;
+
+    svg {
+      width: 12cqi;
+      height: 12cqi;
+    }
+  }
+
+  .sample-photo-wrap {
+    border-width: 0.17cqi;
+    padding: 0.25cqi;
+  }
+
+  .sample-certificate-body {
+    padding: 0 6%;
+
+    h2 { font-size: 4cqi; }
+    p { font-size: 1.55cqi; line-height: 1.65; }
+  }
+
+  .sample-front-footer {
+    min-height: 15%;
+    gap: 0.85cqi;
+
+    .sample-place,
+    .sample-signature { font-size: 1.05cqi; }
+    .sample-signature { padding-top: 1.8cqi; }
+  }
+
+  img.sample-signature-art {
+    top: -2.9cqi;
+    width: min(100%, 22cqi);
+    height: 5.4cqi;
+  }
+
+  .certificate-field-rule {
+    height: 0.18cqi;
+    border-bottom-width: 0.18cqi;
+  }
+
+  .sample-president-signature img.sample-authority-stamp {
+    top: -9.2cqi;
+    left: 50%;
+    right: auto;
+    width: 42cqi;
+    height: 9.7cqi;
+    max-width: 100%;
+    transform: translateX(-50%);
+  }
+
+  .sample-back-header { font-size: 1.7cqi; }
+  .sample-back-header span { font-size: 1.35cqi; }
+  .sample-back-logo img { width: 10cqi; height: 10cqi; }
+  .sample-back-copy h2 { font-size: 2.65cqi; }
+  .sample-back-copy h3 { font-size: 2.4cqi; }
+  .sample-back-copy p { font-size: 1.7cqi; }
+  .sample-back-contact { font-size: 1.5cqi; }
 }
 
 @media print {
