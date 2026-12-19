@@ -1,0 +1,197 @@
+// Custom variables
+:root {
+  --green: #164e3d;
+  --dark: #13392f;
+  --gold: #d7b36a;
+  --ink: #1b302a;
+  --muted: #67776e;
+  --bg: #f6f8f5;
+  --line: #e0e7df;
+  --white: #fff;
+}
+
+// Global styles
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--ink);
+  background: var(--bg);
+  font: 15px/1.55 'Segoe UI', Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button {
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 650;
+  background: var(--green);
+  color: white;
+  transition: all 0.15s ease;
+
+  &:hover {
+    filter: brightness(0.92);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #dcab54;
+    outline-offset: 3px;
+  }
+
+  &.out {
+    background: #fff;
+    color: var(--green);
+    border: 1px solid #c9d9cf;
+  }
+
+  &.soft {
+    background: #e6f0e8;
+    color: var(--green);
+  }
+
+  &.danger {
+    background: #fae9e6;
+    color: #9e3434;
+  }
+
+  &.gold {
+    background: var(--gold);
+    color: #24362b;
+  }
+
+  &.tiny {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 3px solid #dcab54;
+    outline-offset: 3px;
+  }
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 65px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 28px;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+p {
+  color: var(--muted);
+  margin: 0;
+}
+
+small,
+.muted {
+  color: var(--muted);
+}
+
+.demo {
+  background: #173c31;
+  color: #dbe8df;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+// App container
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+}
+
+// Bootstrap-like responsive grid
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+
+  @media (min-width: 576px) {
+    max-width: 540px;
+  }
+  @media (min-width: 768px) {
+    max-width: 720px;
+  }
+  @media (min-width: 992px) {
+    max-width: 960px;
+  }
+  @media (min-width: 1200px) {
+    max-width: 1140px;
+  }
+  @media (min-width: 1400px) {
+    max-width: 1320px;
+  }
+}
+
+// Row and column
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+[class*="col-"] {
+  flex: 0 0 100%;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+

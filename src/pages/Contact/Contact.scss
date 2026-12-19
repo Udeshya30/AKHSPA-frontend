@@ -1,0 +1,146 @@
+.contact-page {
+  min-height: 100vh;
+}
+
+.contact-content {
+  padding: 55px 30px;
+  background: white;
+
+  @media (max-width: 768px) {
+    padding: 32px 18px;
+  }
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+
+  @media (max-width: 1024px) {
+    gap: 30px;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.contact-form-section,
+.contact-info-section {
+  h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    letter-spacing: -0.6px;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    display: block;
+    font-weight: 650;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid #cbd8cf;
+    background: white;
+    border-radius: 8px;
+    padding: 11px;
+    color: var(--ink);
+    font: inherit;
+
+    &:focus {
+      outline: 2px solid #a7c8b3;
+      outline-offset: 1px;
+    }
+
+    &::placeholder {
+      color: var(--muted);
+    }
+  }
+
+  textarea {
+    min-height: 90px;
+    resize: vertical;
+    font-family: inherit;
+  }
+
+  &.full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+.submit-btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 650;
+  font-size: 14px;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+  align-self: flex-start;
+
+  &:hover {
+    filter: brightness(0.92);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.info-block {
+  margin-bottom: 28px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--dark);
+      }
+    }
+  }
+}

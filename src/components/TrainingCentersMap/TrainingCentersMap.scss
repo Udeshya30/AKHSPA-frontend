@@ -1,0 +1,436 @@
+.training-centers-map {
+  padding: 60px 0;
+  background: linear-gradient(135deg, rgba(22, 78, 61, 0.05) 0%, rgba(22, 78, 61, 0.02) 100%);
+
+  .map-header {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: fadeInDown 0.6s ease-out;
+
+    h2 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+
+  .map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .map-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+    animation: fadeInUp 0.6s ease-out;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+  }
+
+  .map-frame {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--gold);
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 8px 25px rgba(215, 179, 106, 0.25);
+      border-color: var(--gold);
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 450px;
+
+      @media (max-width: 768px) {
+        height: 350px;
+      }
+    }
+  }
+
+  .centers-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .centers-list {
+    h3 {
+      font-size: 1.4rem;
+      color: var(--dark);
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .centers-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .center-tab {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      background: var(--white);
+      border-radius: 10px;
+      cursor: pointer;
+      border-left: 4px solid transparent;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+      &:hover {
+        background: rgba(22, 78, 61, 0.08);
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(22, 78, 61, 0.15);
+        border-left-color: var(--green);
+      }
+
+      &.active {
+        background: linear-gradient(135deg, #164e3d 0%, #0d3027 100%);
+        color: white;
+        border-left-color: var(--gold);
+        box-shadow: 0 4px 15px rgba(22, 78, 61, 0.4);
+
+        .tab-info {
+          .tab-name {
+            color: white;
+          }
+
+          .tab-city {
+            color: rgba(255, 255, 255, 0.8);
+          }
+        }
+      }
+
+      .tab-marker {
+        font-size: 1.5rem;
+        min-width: 30px;
+        text-align: center;
+      }
+
+      .tab-info {
+        flex: 1;
+
+        .tab-name {
+          font-weight: 600;
+          color: var(--dark);
+          margin-bottom: 3px;
+          font-size: 0.95rem;
+        }
+
+        .tab-city {
+          font-size: 0.85rem;
+          color: var(--muted);
+        }
+      }
+    }
+  }
+
+  .center-details {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--gold);
+    animation: fadeIn 0.5s ease-out;
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 8px 25px rgba(215, 179, 106, 0.25);
+    }
+
+    .detail-header {
+      margin-bottom: 15px;
+
+      .detail-type {
+        display: inline-block;
+        background: var(--green);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+      }
+
+      h4 {
+        font-size: 1.3rem;
+        color: var(--dark);
+        margin: 0;
+        font-weight: 700;
+      }
+    }
+
+    .detail-description {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+
+      p {
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+      }
+    }
+
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 20px;
+
+      .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        .info-label {
+          font-weight: 600;
+          color: var(--dark);
+          font-size: 0.9rem;
+        }
+
+        .info-value {
+          color: var(--muted);
+          line-height: 1.5;
+          word-break: break-word;
+          font-size: 0.95rem;
+        }
+      }
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      @media (max-width: 768px) {
+        flex-direction: column;
+      }
+
+      .btn-action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+
+        span {
+          font-size: 1rem;
+        }
+      }
+
+      .btn-directions {
+        background: linear-gradient(135deg, #164e3d 0%, #0d3027 100%);
+        color: white;
+
+        &:hover {
+          background: linear-gradient(135deg, #0d3027 0%, #061a16 100%);
+        }
+      }
+
+      .btn-call {
+        background: linear-gradient(135deg, #164e3d 0%, #0d3027 100%);
+        color: white;
+
+        &:hover {
+          background: linear-gradient(135deg, #0d3027 0%, #061a16 100%);
+        }
+      }
+
+      .btn-email {
+        background: linear-gradient(135deg, #164e3d 0%, #0d3027 100%);
+        color: white;
+
+        &:hover {
+          background: linear-gradient(135deg, #0d3027 0%, #061a16 100%);
+        }
+      }
+    }
+  }
+
+  .map-footer {
+    margin-top: 50px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+
+    .footer-content {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      animation: fadeInUp 0.6s ease-out 0.2s both;
+
+      h3 {
+        font-size: 1.5rem;
+        color: var(--dark);
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      p {
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 0.95rem;
+        margin: 0;
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Mobile optimizations
+@media (max-width: 768px) {
+  .training-centers-map {
+    padding: 40px 0;
+
+    .map-header {
+      margin-bottom: 30px;
+
+      h2 {
+        font-size: 1.8rem;
+      }
+
+      p {
+        font-size: 0.95rem;
+      }
+    }
+
+    .map-frame {
+      iframe {
+        height: 300px;
+      }
+    }
+
+    .centers-info {
+      .centers-list {
+        h3 {
+          font-size: 1.1rem;
+        }
+
+        .center-tab {
+          padding: 12px;
+
+          .tab-marker {
+            font-size: 1.2rem;
+            min-width: 25px;
+          }
+
+          .tab-info {
+            .tab-name {
+              font-size: 0.85rem;
+            }
+
+            .tab-city {
+              font-size: 0.75rem;
+            }
+          }
+        }
+      }
+
+      .center-details {
+        padding: 20px;
+
+        .detail-header {
+          h4 {
+            font-size: 1.1rem;
+          }
+        }
+
+        .detail-info {
+          gap: 12px;
+
+          .info-item {
+            .info-label {
+              font-size: 0.85rem;
+            }
+
+            .info-value {
+              font-size: 0.85rem;
+            }
+          }
+        }
+      }
+    }
+
+    .map-footer {
+      .footer-content {
+        h3 {
+          font-size: 1.2rem;
+        }
+
+        p {
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+}
