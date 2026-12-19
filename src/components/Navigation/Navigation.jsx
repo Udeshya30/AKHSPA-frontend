@@ -51,7 +51,7 @@ const Navigation = () => {
           ))}
           <div className="nav-actions">
             <button 
-              className="nav-link"
+              className={`nav-link ${isActive('/verify') ? 'active' : ''}`}
               onClick={() => handleNavigation('/verify')}
             >
               Verify Certificate
