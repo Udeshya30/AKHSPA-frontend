@@ -77,7 +77,11 @@
   flex-wrap: wrap;
   margin-top: 24px;
 
-  button {
+  button,
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 160px;
     padding: 12px 20px;
     border-radius: 8px;
@@ -87,6 +91,7 @@
     border: none;
     cursor: pointer;
     transition: filter 0.15s ease;
+    text-decoration: none;
 
     &:hover {
       filter: brightness(0.92);

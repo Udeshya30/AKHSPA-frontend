@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './Footer.scss';
 
 const Footer = () => {
@@ -18,10 +19,10 @@ const Footer = () => {
         <div className="footer-section">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="#programs">Programs</a></li>
-            <li><a href="#courses">Courses</a></li>
-            <li><a href="#certificates">Certificates</a></li>
-            <li><a href="#about">About Us</a></li>
+            <li><Link to="/" onClick={() => window.scrollTo(0, 0)}>Home</Link></li>
+            <li><Link to="/programs" onClick={() => window.scrollTo(0, 0)}>Programs</Link></li>
+            <li><Link to="/about" onClick={() => window.scrollTo(0, 0)}>About</Link></li>
+            <li><Link to="/contact" onClick={() => window.scrollTo(0, 0)}>Contact</Link></li>
           </ul>
         </div>
 

@@ -129,12 +129,6 @@
   margin-top: auto;
 }
 
-.course-price {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--green);
-}
-
 .course-btn {
   background: var(--green);
   color: white;
@@ -149,6 +143,113 @@
 
   &:hover {
     filter: brightness(0.92);
+  }
+}
+
+.course-inquiry-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(12, 31, 25, 0.62);
+}
+
+.course-inquiry-modal {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: min(90vh, 820px);
+  overflow-y: auto;
+  padding: 30px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+
+  h2 {
+    margin: 8px 38px 6px 0;
+    font: 700 24px/1.2 Georgia, serif;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    color: var(--green);
+    font-size: 17px;
+  }
+}
+
+.course-inquiry-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #edf3ee;
+  color: var(--ink);
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.course-inquiry-category {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.course-inquiry-description,
+.course-inquiry-duration,
+.course-inquiry-contact {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.course-inquiry-contact a {
+  color: var(--green);
+  font-weight: 650;
+}
+
+.course-inquiry-form {
+  display: grid;
+  gap: 13px;
+  margin-top: 18px;
+
+  label {
+    display: grid;
+    gap: 6px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  input {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+
+    &:focus {
+      border-color: var(--green);
+      outline: 3px solid rgba(22, 78, 61, 0.1);
+    }
+  }
+
+  .course-btn {
+    justify-self: start;
+    margin-top: 4px;
   }
 }
 
@@ -167,5 +268,9 @@
 
   .course-info {
     gap: 12px;
+  }
+
+  .course-inquiry-modal {
+    padding: 24px 20px;
   }
 }

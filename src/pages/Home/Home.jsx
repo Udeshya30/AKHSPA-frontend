@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { FaUsers, FaStar, FaGraduationCap, FaGlobe, FaArrowUp, FaCheck, FaAward } from 'react-icons/fa';
 import { MdSchool } from 'react-icons/md';
 import Hero from '../../components/Hero/Hero';
@@ -7,6 +7,7 @@ import './Home.scss';
 
 const Home = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const homeRef = useRef(null);
 
   const courses = [
     {
@@ -130,28 +131,51 @@ const Home = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  React.useEffect(() => {
+    const homeElement = homeRef.current;
+    if (!homeElement || !('IntersectionObserver' in window)) return undefined;
+
+    const revealElements = homeElement.querySelectorAll('[data-reveal]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+
+    homeElement.classList.add('motion-ready');
+    revealElements.forEach((element) => observer.observe(element));
+
+    return () => {
+      observer.disconnect();
+      homeElement.classList.remove('motion-ready');
+    };
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="home">
+    <div className="home" ref={homeRef}>
       <Hero
         title="Learn Ancient Ayurveda with Modern Excellence"
         subtitle="Master the science of life through our comprehensive training programs. Get certified and transform your wellness practice."
         imageUrl="/hero-ayurveda.jpg"
         ctaButtons={[
-          { label: 'Explore Programs', variant: '' },
-          { label: 'View Certificates', variant: 'out' },
+          { label: 'Explore Programs', to: '/programs', variant: '' },
+          { label: 'Verify Certificate', to: '/verify', variant: 'out' },
         ]}
       />
 
       <section className="facts-section">
-        <div className="facts-container">
+        <div className="facts-container" data-reveal>
           {facts.map((fact, idx) => {
             const IconComponent = fact.icon;
             return (
-              <div key={idx} className="fact-item">
+              <div key={idx} className="fact-item" data-reveal style={{ '--reveal-delay': `${idx * 70}ms` }}>
                 <div className="fact-icon">
                   <IconComponent />
                 </div>
@@ -165,12 +189,12 @@ const Home = () => {
 
       <section className="courses-preview">
         <div className="container">
-          <div className="section-header">
+          <div className="section-header" data-reveal>
             <h2>Featured Programs</h2>
             <a href="/programs" className="view-all">View All Programs →</a>
           </div>
 
-          <div className="courses-grid">
+          <div className="courses-grid" data-reveal>
             {courses.map((course) => (
               <CourseCard
                 key={course.id}
@@ -183,14 +207,14 @@ const Home = () => {
 
       <section className="testimonials-section">
         <div className="container">
-          <div className="section-header">
+          <div className="section-header" data-reveal>
             <h2>What Our Students Say</h2>
             <p>Join thousands of satisfied practitioners who have transformed their careers</p>
           </div>
 
           <div className="testimonials-grid">
             {testimonials.map((testimonial) => (
-              <div key={testimonial.id} className="testimonial-card">
+              <div key={testimonial.id} className="testimonial-card" data-reveal style={{ '--reveal-delay': `${(testimonial.id - 1) * 90}ms` }}>
                 <div className="testimonial-rating">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <FaStar key={i} className="star" />
@@ -212,14 +236,14 @@ const Home = () => {
 
       <section className="certifications-section">
         <div className="container">
-          <div className="section-header">
+          <div className="section-header" data-reveal>
             <h2>Our Certifications</h2>
             <p>Recognized credentials that elevate your professional practice</p>
           </div>
 
           <div className="certifications-grid">
             {certifications.map((cert) => (
-              <div key={cert.id} className="certification-card">
+              <div key={cert.id} className="certification-card" data-reveal style={{ '--reveal-delay': `${(cert.id - 1) * 90}ms` }}>
                 <div className="cert-icon">
                   <FaAward />
                 </div>
@@ -231,7 +255,7 @@ const Home = () => {
             ))}
           </div>
 
-          <div className="benefits-section">
+          <div className="benefits-section" data-reveal>
             <h3>Why Get Certified?</h3>
             <div className="benefits-grid">
               {benefits.map((benefit, idx) => (
@@ -249,7 +273,7 @@ const Home = () => {
       </section>
 
       <section className="cta-section">
-        <div className="cta-content">
+        <div className="cta-content" data-reveal>
           <h2>Ready to Begin Your Journey?</h2>
           <p>Join thousands of practitioners who have transformed their practice through AKHSPA certification.</p>
           <button className="cta-button">Start Your Certification Today</button>

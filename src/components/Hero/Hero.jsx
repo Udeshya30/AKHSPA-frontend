@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './Hero.scss';
 
 const Hero = ({ title, subtitle, imageUrl, ctaButtons = [] }) => {
@@ -13,9 +14,14 @@ const Hero = ({ title, subtitle, imageUrl, ctaButtons = [] }) => {
           <p>{subtitle}</p>
           <div className="hero-actions">
             {ctaButtons.map((btn, idx) => (
-              <button key={idx} className={btn.variant || ''}>
+              <Link
+                key={idx}
+                to={btn.to || '#'}
+                className={btn.variant || ''}
+                onClick={() => window.scrollTo(0, 0)}
+              >
                 {btn.label}
-              </button>
+              </Link>
             ))}
           </div>
         </div>
